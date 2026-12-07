@@ -25,8 +25,6 @@ open ProbabilityTheory
 #check meas_ge_le_evariance_div_sq
 #check poissonMeasure
 
-#check Stream'  -- will be replaced by CSLib in the future
-
 #check TauCeti.Probability.centralMoment_id_two_mul_gaussianReal 0 1
 #check TauCeti.Probability.centralMoment_id_two_mul_add_one_gaussianReal 0 1
 
@@ -35,7 +33,10 @@ theorem std_id_two_mul : ∀ (n : ℕ), centralMoment id (2 * n) (gaussianReal 0
 
 theorem std_id_two_mul_add_one : ∀ (n : ℕ), centralMoment id (2 * n + 1) (gaussianReal 0 1) = 0 :=
   TauCeti.Probability.centralMoment_id_two_mul_add_one_gaussianReal 0 1
+```
 
+对于满足标准正态分布的随机变量 $`X`，我们有它的各阶中心矩：
+```lean
 theorem std_id_zero : centralMoment id 0 (gaussianReal 0 1) = 1 := by
   rw [std_id_two_mul 0]
   simp
