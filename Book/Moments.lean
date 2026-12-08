@@ -1,5 +1,4 @@
 import VersoManual
-import Mathlib.Probability.Distributions.Poisson.Basic
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Probability.Distributions.Gamma
 import Mathlib.Probability.Moments.Covariance
@@ -19,19 +18,20 @@ open ProbabilityTheory
 
 一些常用定义和定理：
 ```lean
-#check variance
-#check covariance
-#check meas_ge_le_evariance_div_sq
-#check poissonMeasure
+#check variance    -- 方差
+#check covariance  -- 协方差
+#check meas_ge_le_evariance_div_sq -- Chebyshev 不等式
 
-#check TauCeti.Probability.centralMoment_id_two_mul_gaussianReal 0 1
-#check TauCeti.Probability.centralMoment_id_two_mul_add_one_gaussianReal 0 1
+open TauCeti.Probability
+
+#check centralMoment_id_two_mul_gaussianReal 0 1
+#check centralMoment_id_two_mul_add_one_gaussianReal 0 1
 
 theorem std_id_two_mul : ∀ (n : ℕ), centralMoment id (2 * n) (gaussianReal 0 1) = ↑1 ^ n * ↑(2 * n - 1).doubleFactorial :=
-  TauCeti.Probability.centralMoment_id_two_mul_gaussianReal 0 1
+  centralMoment_id_two_mul_gaussianReal 0 1
 
 theorem std_id_two_mul_add_one : ∀ (n : ℕ), centralMoment id (2 * n + 1) (gaussianReal 0 1) = 0 :=
-  TauCeti.Probability.centralMoment_id_two_mul_add_one_gaussianReal 0 1
+  centralMoment_id_two_mul_add_one_gaussianReal 0 1
 ```
 
 对于满足标准正态分布的随机变量 $`X`，我们有它的各阶中心矩：
@@ -51,7 +51,7 @@ theorem std_id_four : centralMoment id 4 (gaussianReal 0 1) = 3 := by
   rw [std_id_two_mul 2]
   simp
 
-#check TauCeti.Probability.centralMoment_id_two_mul_gaussianReal
+#check centralMoment_id_two_mul_gaussianReal
 #check gaussianReal 0 1
 #check stdGaussian ℝ
 ```
