@@ -16,12 +16,23 @@ open Verso.Genre.Manual.InlineLean
 open ProbabilityTheory
 ```
 
-一些常用定义和定理：
+```lean
+#check moment_zero
+#check moment_one
+```
+二阶矩：
 ```lean
 #check variance    -- 方差
 #check covariance  -- 协方差
-#check meas_ge_le_evariance_div_sq -- Chebyshev 不等式
+```
+Chebyshev 不等式：
+```lean
+#check meas_ge_le_evariance_div_sq
+#check meas_ge_le_variance_div_sq
+```
 
+一些常用定义和定理：
+```lean
 open TauCeti.Probability
 
 #check centralMoment_id_two_mul_gaussianReal 0 1
@@ -34,7 +45,7 @@ theorem std_id_two_mul_add_one : ∀ (n : ℕ), centralMoment id (2 * n + 1) (ga
   centralMoment_id_two_mul_add_one_gaussianReal 0 1
 ```
 
-对于满足标准正态分布的随机变量 $`X`，我们有它的各阶中心矩：
+对于满足标准高斯分布的随机变量 $`X`，我们有它的各阶中心矩：
 ```lean
 theorem std_id_zero : centralMoment id 0 (gaussianReal 0 1) = 1 := by
   rw [std_id_two_mul 0]

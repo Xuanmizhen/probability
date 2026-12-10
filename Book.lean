@@ -2,7 +2,6 @@ import VersoManual
 import Book.Introduction
 import Book.Distributions
 import Book.Moments
-import Book.Gaussian
 import Book.Appendix
 
 open Verso.Genre Manual
@@ -23,7 +22,5 @@ authors := ["玄米真"]
 {include 1 Book.Distributions}
 
 {include 1 Book.Moments}
-
-{include 1 Book.Gaussian}
 
 {include 1 Book.Appendix}
