@@ -1,6 +1,15 @@
-import VersoManual
-import Book
+module
+public import VersoManual
+public import Book
 
 open Verso.Genre Manual
 
-def main := manualMain (%doc Book)
+def config : RenderConfig where
+  emitTeX := false
+  emitHtmlSingle := .no
+  emitHtmlMulti := .immediately
+  htmlDepth := 2
+  sourceLink := some "https://github.com/Xuanmizhen/probability"
+  issueLink := some "https://github.com/Xuanmizhen/probability/issues"
+
+def main := manualMain (%doc Book) (config := config)

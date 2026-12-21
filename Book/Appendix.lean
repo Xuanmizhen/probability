@@ -1,5 +1,6 @@
-import VersoManual
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+module
+public import VersoManual
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
 open Verso.Genre Manual
 open Verso.Genre.Manual.InlineLean

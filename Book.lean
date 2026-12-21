@@ -1,8 +1,9 @@
-import VersoManual
-import Book.Introduction
-import Book.Distributions
-import Book.Moments
-import Book.Appendix
+module
+public import VersoManual
+public import Book.Introduction
+public import Book.Distributions
+public import Book.Moments
+public import Book.Appendix
 
 open Verso.Genre Manual
 open Verso.Genre.Manual.InlineLean

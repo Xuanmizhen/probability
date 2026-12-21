@@ -1,10 +1,11 @@
-import VersoManual
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.Distributions.Gamma
-import Mathlib.Probability.Moments.Covariance
-import Mathlib.Probability.Moments.Variance
-import TauCeti.Probability.Distributions.Gaussian.Moments
-import Mathlib.Probability.Distributions.Gaussian.Multivariate
+module
+public import VersoManual
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Probability.Distributions.Gamma
+public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.Probability.Moments.Variance
+public import TauCeti.Probability.Distributions.Gaussian.Moments
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 
 open Verso.Genre Manual
 open Verso.Genre.Manual.InlineLean
@@ -21,6 +22,9 @@ open ProbabilityTheory
 一些常用定义和定理：
 ```lean
 open TauCeti.Probability
+
+#check TauCeti.Probability.centralMoment_id_two_mul_gaussianReal 0 1
+#check TauCeti.Probability.centralMoment_id_two_mul_add_one_gaussianReal 0 1
 
 #check centralMoment_id_two_mul_gaussianReal 0 1
 #check centralMoment_id_two_mul_add_one_gaussianReal 0 1
