@@ -15,6 +15,10 @@ open Verso.Genre.Manual.InlineLean
 
 #doc (Manual) "分布" =>
 
+%%%
+file := "distributions"
+%%%
+
 打开概率论命名空间：
 ```lean
 open ProbabilityTheory

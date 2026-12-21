@@ -12,6 +12,10 @@ open Verso.Genre.Manual.InlineLean
 
 #doc (Manual) "矩" =>
 
+%%%
+file := "moments"
+%%%
+
 打开概率论命名空间：
 ```lean
 open ProbabilityTheory

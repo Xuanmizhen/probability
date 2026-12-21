@@ -12,4 +12,4 @@ def config : RenderConfig where
   sourceLink := some "https://github.com/Xuanmizhen/probability"
   issueLink := some "https://github.com/Xuanmizhen/probability/issues"
 
-def main := manualMain (%doc Book) (config := config)
+public def main := manualMain (%doc Book) (config := config)

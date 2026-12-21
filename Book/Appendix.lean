@@ -7,6 +7,10 @@ open Verso.Genre.Manual.InlineLean
 
 #doc (Manual) "附录" =>
 
+%%%
+file := "appendix"
+%%%
+
 对于实数 $`s ∈ ℝ^+`，$`Γ(s) = \int_0^∞ t ^ {s - 1} e ^ {-t} \mathrm{d} t`。
 
 ```lean

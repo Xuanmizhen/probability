@@ -12,6 +12,10 @@ open Verso.Genre.Manual.InlineLean
 
 #doc (Manual) "Gaussian 分布" =>
 
+%%%
+file := "gaussian"
+%%%
+
 我们用 `gaussianReal μ v` 来表示 Gaussian 分布的概率密度函数。
 
 ```lean
