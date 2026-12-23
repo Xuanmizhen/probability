@@ -10,13 +10,15 @@ open Verso.Genre.Manual.InlineLean
 
 set_option pp.rawOnError true
 
-#doc (Manual) "Lean 中的概率论与数理统计" =>
+#doc (Manual) "Lean 中的概率论" =>
 
 %%%
 authors := ["玄米真"]
 %%%
 
-这是一本简单介绍概率论与数理统计以及 Lean 中的实现的书，尚未完成。目前内容还非常粗糙，仅供参考。
+这是一本简单介绍概率论以及 [Lean](https://lean-lang.org) 中的实现的书，尚未完成。目前内容还非常粗糙，仅供参考。
+
+[作者主站在这里](https://xuanmizhen.com)
 
 {include 1 Book.Introduction}
 

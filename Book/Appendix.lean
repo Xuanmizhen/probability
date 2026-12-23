@@ -28,7 +28,12 @@ example : ∀ (n : ℕ), Gamma (n + 1) = n.factorial :=
   Gamma_nat_eq_factorial
 ```
 
+$`Γ(1) = 1`。
 ```lean
 #check Gamma_one
+```
+
+实际上，对于任意的实数（而不仅仅是自然数），我们都有 $`Γ(s + 1) = s Γ(s)`。
+```lean
 #check Gamma_add_one
 ```

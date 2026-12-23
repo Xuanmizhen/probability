@@ -27,8 +27,8 @@ open ProbabilityTheory
 ```lean
 open TauCeti.Probability
 
-#check TauCeti.Probability.centralMoment_id_two_mul_gaussianReal 0 1
-#check TauCeti.Probability.centralMoment_id_two_mul_add_one_gaussianReal 0 1
+#check centralMoment_id_two_mul_gaussianReal 0 1
+#check centralMoment_id_two_mul_add_one_gaussianReal 0 1
 
 #check centralMoment_id_two_mul_gaussianReal 0 1
 #check centralMoment_id_two_mul_add_one_gaussianReal 0 1
