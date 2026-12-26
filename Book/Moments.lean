@@ -23,8 +23,16 @@ open ProbabilityTheory
 
 ```lean
 #check moment_zero
-#check moment_one
 ```
+一阶原点矩就是数学期望：
+```lean
+open MeasureTheory
+variable {Ω : Type*} {m : MeasurableSpace Ω}
+
+example (X : Ω → ℝ) (μ : Measure Ω) : moment X 1 μ = μ[X] :=
+  moment_one X μ
+```
+
 二阶矩：
 ```lean
 #check variance    -- 方差

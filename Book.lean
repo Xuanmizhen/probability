@@ -1,6 +1,7 @@
 module
 public import VersoManual
 public import Book.Introduction
+public import Book.ConditionalProbability
 public import Book.Distributions
 public import Book.Moments
 public import Book.Appendix
@@ -21,6 +22,8 @@ authors := ["玄米真"]
 [作者主站在这里](https://xuanmizhen.com)
 
 {include 1 Book.Introduction}
+
+{include 1 Book.ConditionalProbability}
 
 {include 1 Book.Distributions}
 

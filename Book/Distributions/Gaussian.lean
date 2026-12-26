@@ -16,11 +16,28 @@ open Verso.Genre.Manual.InlineLean
 file := "gaussian"
 %%%
 
-我们用 `gaussianReal μ v` 来表示 Gaussian 分布的概率密度函数。
-
 ```lean
 open ProbabilityTheory
 #check gaussianReal
+#check gaussianPDF
+```
+
+我们用 `gaussianPDFReal μ v` 来表示 Gaussian 分布的概率密度函数
+$`f(x) = \dfrac{1}{\sqrt{\mathrm{τ} v}} \mathrm{e} ^ {-\dfrac{(x - μ) ^ 2}{2 v}}`，其中 $`μ` 表示数学期望，$`v = σ ^ 2` 表示方差。
+
+```lean
+variable (μ : ℝ) (v : NNReal) (σ : Real)
+open Real
+
+/-- 真正的圆周率。 -/
+noncomputable def tau : ℝ := 2 * π
+
+@[inherit_doc]
+notation "τ" => tau
+
+example (x : ℝ) : gaussianPDFReal μ v x =
+    (√(τ * v))⁻¹ * exp (-(x - μ) ^ 2 / (2 * v)) :=
+  rfl
 ```
 
 一些常用定义和定理：

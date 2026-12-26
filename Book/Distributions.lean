@@ -3,10 +3,9 @@ public import VersoManual
 public import Mathlib.Probability.Distributions.Poisson.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.Distributions.Gamma
-public import Mathlib.Probability.Moments.Covariance
-public import Mathlib.Probability.Moments.Variance
 public import TauCeti.Probability.Distributions.Gaussian.Moments
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+public import Book.Distributions.Exponential
 public import Book.Distributions.Gaussian
 public import Book.Distributions.Poisson
 
@@ -30,5 +29,7 @@ open ProbabilityTheory
 ```
 
 {include 1 Book.Distributions.Poisson}
+
+{include 1 Book.Distributions.Exponential}
 
 {include 1 Book.Distributions.Gaussian}
