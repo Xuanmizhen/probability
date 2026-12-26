@@ -6,6 +6,7 @@ public import Mathlib.Probability.Moments.Covariance
 public import Mathlib.Probability.Moments.Variance
 public import TauCeti.Probability.Distributions.Gaussian.Moments
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+import Mathlib.Probability.Notation
 
 open Verso.Genre Manual
 open Verso.Genre.Manual.InlineLean
@@ -16,10 +17,34 @@ open Verso.Genre.Manual.InlineLean
 file := "moments"
 %%%
 
-打开概率论命名空间：
 ```lean
-open ProbabilityTheory
+open MeasureTheory ProbabilityTheory
 ```
+
+```lean
+variable {Ω : Type*} {m : MeasurableSpace Ω} (X : Ω → ℝ)
+#check moment X 0
+variable {Ω : Type*} [MeasureSpace Ω]
+variable [IsProbabilityMeasure (volume : Measure Ω)]
+variable {X : Ω → ℝ}
+```
+
+用 `𝔼[X]` 表示关于默认测度 `volume` 的无条件期望
+
+```lean
+example : 𝔼[X] = ∫ a, X a := rfl
+```
+
+对任意测度 `μ` 用 `μ[X]`；条件期望写作 `𝔼[X | m]`
+```lean
+example (μ : Measure Ω) : μ[X] = ∫ a, X a ∂μ := rfl
+example (m' : MeasurableSpace Ω) : 𝔼[X | m'] = condExp m' volume X := rfl
+```
+
+`𝔼` 不是名为 `𝔼` 的函数，而是 `Mathlib.Probability.Notation` 定义的
+scoped notation，需要 `open scoped ProbabilityTheory` 才能使用。
+`𝔼[X]` 是关于默认测度 `volume` 的 Bochner 积分，因此要先有
+`MeasureSpace` 实例；若要指定其他测度，就写成 `μ[X]`。
 
 ```lean
 #check moment_zero

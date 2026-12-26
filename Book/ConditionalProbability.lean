@@ -15,3 +15,8 @@ file := "conditionalprobability"
 ```lean
 open ProbabilityTheory
 ```
+
+Bayes 定理
+```lean
+#check cond_eq_inv_mul_cond_mul
+```
