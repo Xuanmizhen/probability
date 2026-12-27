@@ -76,27 +76,33 @@ open TauCeti.Probability
 #check centralMoment_id_two_mul_gaussianReal 0 1
 #check centralMoment_id_two_mul_add_one_gaussianReal 0 1
 
-theorem std_id_two_mul : ∀ (n : ℕ), centralMoment id (2 * n) (gaussianReal 0 1) = ↑1 ^ n * ↑(2 * n - 1).doubleFactorial :=
+theorem std_id_two_mul :
+    ∀ (n : ℕ), centralMoment id (2 * n) (gaussianReal 0 1) = ↑1 ^ n * ↑(2 * n - 1).doubleFactorial :=
   centralMoment_id_two_mul_gaussianReal 0 1
 
-theorem std_id_two_mul_add_one : ∀ (n : ℕ), centralMoment id (2 * n + 1) (gaussianReal 0 1) = 0 :=
+theorem std_id_two_mul_add_one :
+    ∀ (n : ℕ), centralMoment id (2 * n + 1) (gaussianReal 0 1) = 0 :=
   centralMoment_id_two_mul_add_one_gaussianReal 0 1
 ```
 
 对于满足标准高斯分布的随机变量 $`X`，我们有它的各阶中心矩：
 ```lean
-theorem std_id_zero : centralMoment id 0 (gaussianReal 0 1) = 1 := by
+theorem std_id_zero :
+    centralMoment id 0 (gaussianReal 0 1) = 1 := by
   rw [std_id_two_mul 0]
   simp
 
-theorem std_id_one : centralMoment id 1 (gaussianReal 0 1) = 0 := by
+theorem std_id_one :
+    centralMoment id 1 (gaussianReal 0 1) = 0 := by
   rw [std_id_two_mul_add_one 0]
 
-theorem std_id_two : centralMoment id 2 (gaussianReal 0 1) = 1 := by
+theorem std_id_two :
+    centralMoment id 2 (gaussianReal 0 1) = 1 := by
   rw [std_id_two_mul 1]
   simp
 
-theorem std_id_four : centralMoment id 4 (gaussianReal 0 1) = 3 := by
+theorem std_id_four :
+    centralMoment id 4 (gaussianReal 0 1) = 3 := by
   rw [std_id_two_mul 2]
   simp
 
